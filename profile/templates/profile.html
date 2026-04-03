@@ -1,0 +1,102 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>StyleMate AI</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+    <div class="logo">✨ StyleMate AI</div>
+
+    <nav>
+        <a href="#">Home</a>
+        <a class="active">Profile</a>
+        <a href="#">Wardrobe</a>
+        <a href="#">Styling</a>
+        <a href="#">Try-On</a>
+        <a href="#">Feedback</a>
+        <a href="#">Professions</a>
+    </nav>
+
+    <div class="theme">🌙</div>
+</header>
+
+<!-- MAIN -->
+<section class="main">
+
+    <h1>Your Style Profile</h1>
+    <p>Tell us about yourself to unlock personalized AI styling.</p>
+
+    <div class="card">
+
+        <!-- LEFT -->
+        <div class="left">
+            <div class="profile-pic">
+                <img src="{% static 'img/user.jpg' %}">
+                <span class="camera">📷</span>
+            </div>
+            <p>Complete your profile to see details</p>
+        </div>
+
+        <!-- RIGHT -->
+        <form method="POST" class="right">
+            {% csrf_token %}
+
+            <div class="grid">
+
+                <div class="field">
+                    <label>SKIN TONE</label>
+                    <input type="text" name="skin_tone" value="Medium">
+                </div>
+
+                <div class="field">
+                    <label>SKIN TYPE</label>
+                    <input type="text" name="skin_type" value="Normal">
+                </div>
+
+                <div class="field">
+                    <label>BODY TYPE</label>
+                    <select name="body_type">
+                        <option>Slim</option>
+                        <option>Fit</option>
+                        <option>Heavy</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>GENDER</label>
+                    <select name="gender">
+                        <option>Female</option>
+                        <option>Male</option>
+                    </select>
+                </div>
+
+                <div class="field full">
+                    <label>LOCATION</label>
+                    <input type="text" name="location" placeholder="India">
+                </div>
+
+            </div>
+
+            <button class="save-btn">✔ Save Profile</button>
+
+        </form>
+
+    </div>
+
+    <!-- WARNING BOX -->
+    <div class="warning">
+        ⚠ Mandatory Step <br>
+        <span>Please complete and save your profile to unlock wardrobe analysis and AI styling features.</span>
+    </div>
+
+</section>
+
+<script src="{% static 'js/script.js' %}"></script>
+</body>
+</html>
